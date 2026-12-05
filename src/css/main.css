@@ -1,20 +1,16 @@
 /*
  * main.css — the only stylesheet index.html loads.
  * 1. Declares the cascade layer order (later layers win).
- * 2. Imports the other CSS files.
- * 3. Holds the base page styles until base.css exists (milestone 3).
+ * 2. Imports every other CSS file. Each file wraps itself in its own @layer.
  */
 
 /* Layer order. This line must come first, so the order never depends on which file loads first. */
 @layer reset, tokens, base, layout, components, utilities;
 
-/* tokens.css already wraps itself in @layer tokens, so a plain import is enough. */
+@import "./reset.css";
 @import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./utilities.css";
 
-@layer base {
-  body {
-    background: var(--color-canvas);
-    color: var(--color-ink);
-    font-family: var(--font-family-base);
-  }
-}
+/* Component files are added here as they are built, e.g. @import "./components/button.css"; */

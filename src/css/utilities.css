@@ -1,0 +1,7 @@
+/*
+ * utilities.css — the six u- helper classes. Each does one thing and holds no design decisions:
+ * u-visually-hidden, u-stack, u-cluster, u-container, u-tabular, u-truncate.
+ */
+
+@layer utilities {
+}

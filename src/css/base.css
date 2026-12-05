@@ -1,0 +1,13 @@
+/*
+ * base.css — default styles for plain HTML elements (body, headings, links, focus ring)
+ * and the type classes from the Figma type scale (.text-display-h1, .text-body-base ...).
+ * No class names for components here. Every value comes from tokens.css.
+ */
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-family-base);
+  }
+}
