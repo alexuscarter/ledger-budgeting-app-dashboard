@@ -24,7 +24,8 @@ Specs & Handoff page). Bank data is mocked in `data/mock-bank.json`.
 ## Stack
 
 - HTML, CSS, vanilla JavaScript with ES modules. No frameworks, no Tailwind, no bundler, no build step.
-- Local server: `python3 -m http.server 8000` from the repo root, then open http://localhost:8000.
+- Local server: the VS Code **Live Server** extension (Go Live, http://127.0.0.1:5500, reloads on save) for day-to-day work.
+  Fallback, and what the README documents: `python3 -m http.server 8000` from the repo root, then open http://localhost:8000.
 - Tests: `node --test` (pure functions only).
 - Font: Google Sans Flex (Google Fonts) with a `system-ui` fallback.
 
