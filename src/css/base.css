@@ -1,13 +1,176 @@
 /*
- * base.css — default styles for plain HTML elements (body, headings, links, focus ring)
- * and the type classes from the Figma type scale (.text-display-h1, .text-body-base ...).
- * No class names for components here. Every value comes from tokens.css.
+ * base.css — default styles for plain HTML elements, the focus ring,
+ * and the type classes from the Figma type scale.
+ * No component classes here. Every value comes from tokens.css.
  */
 
 @layer base {
+  /* ---------------------------------------------------------------
+   * Page defaults: Body/Base text on the canvas color.
+   * --------------------------------------------------------------- */
   body {
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-family-base);
+    font-size: var(--type-body-base-size);
+    font-weight: var(--type-body-base-weight);
+    line-height: var(--type-body-base-leading);
+    letter-spacing: var(--type-body-base-tracking);
+  }
+
+  /* Headings get a sensible default from the scale. A class can still change
+     the look, so the HTML level (h1, h2) stays about structure, not size. */
+  h1 {
+    font-size: var(--type-display-h1-size);
+    font-weight: var(--type-display-h1-weight);
+    line-height: var(--type-display-h1-leading);
+    letter-spacing: var(--type-display-h1-tracking);
+  }
+
+  h2 {
+    font-size: var(--type-display-h2-size);
+    font-weight: var(--type-display-h2-weight);
+    line-height: var(--type-display-h2-leading);
+    letter-spacing: var(--type-display-h2-tracking);
+  }
+
+  h3 {
+    font-size: var(--type-display-h3-size);
+    font-weight: var(--type-display-h3-weight);
+    line-height: var(--type-display-h3-leading);
+    letter-spacing: var(--type-display-h3-tracking);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: var(--type-body-base-size);
+    font-weight: var(--type-body-base-medium-weight);
+    line-height: var(--type-body-base-leading);
+    letter-spacing: var(--type-body-base-tracking);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* ---------------------------------------------------------------
+   * Focus ring: 2px color/focus, drawn outside the element (Figma:
+   * 2px outside stroke). :focus-visible shows it for keyboard users
+   * and hides it after a mouse click. outline follows border-radius,
+   * so pills get a pill-shaped ring.
+   * --------------------------------------------------------------- */
+  :focus-visible {
+    outline: var(--border-focus) solid var(--color-focus);
+    outline-offset: 0;
+  }
+
+  /* ---------------------------------------------------------------
+   * Type classes, one per Figma text style.
+   * Name rule: Figma style name, lowercase, slashes and spaces -> dashes.
+   * --------------------------------------------------------------- */
+  .text-display-stat-xl {
+    font-size: var(--type-display-stat-xl-size);
+    font-weight: var(--type-display-stat-xl-weight);
+    line-height: var(--type-display-stat-xl-leading);
+    letter-spacing: var(--type-display-stat-xl-tracking);
+  }
+
+  .text-display-stat-l {
+    font-size: var(--type-display-stat-l-size);
+    font-weight: var(--type-display-stat-l-weight);
+    line-height: var(--type-display-stat-l-leading);
+    letter-spacing: var(--type-display-stat-l-tracking);
+  }
+
+  .text-display-h1 {
+    font-size: var(--type-display-h1-size);
+    font-weight: var(--type-display-h1-weight);
+    line-height: var(--type-display-h1-leading);
+    letter-spacing: var(--type-display-h1-tracking);
+  }
+
+  .text-display-h2 {
+    font-size: var(--type-display-h2-size);
+    font-weight: var(--type-display-h2-weight);
+    line-height: var(--type-display-h2-leading);
+    letter-spacing: var(--type-display-h2-tracking);
+  }
+
+  .text-display-h3 {
+    font-size: var(--type-display-h3-size);
+    font-weight: var(--type-display-h3-weight);
+    line-height: var(--type-display-h3-leading);
+    letter-spacing: var(--type-display-h3-tracking);
+  }
+
+  .text-body-lead {
+    font-size: var(--type-body-lead-size);
+    font-weight: var(--type-body-lead-weight);
+    line-height: var(--type-body-lead-leading);
+    letter-spacing: var(--type-body-lead-tracking);
+  }
+
+  .text-body-base {
+    font-size: var(--type-body-base-size);
+    font-weight: var(--type-body-base-weight);
+    line-height: var(--type-body-base-leading);
+    letter-spacing: var(--type-body-base-tracking);
+  }
+
+  .text-body-base-medium {
+    font-size: var(--type-body-base-size);
+    font-weight: var(--type-body-base-medium-weight);
+    line-height: var(--type-body-base-leading);
+    letter-spacing: var(--type-body-base-tracking);
+  }
+
+  .text-body-small {
+    font-size: var(--type-body-small-size);
+    font-weight: var(--type-body-small-weight);
+    line-height: var(--type-body-small-leading);
+    letter-spacing: var(--type-body-small-tracking);
+  }
+
+  .text-body-small-medium {
+    font-size: var(--type-body-small-size);
+    font-weight: var(--type-body-small-medium-weight);
+    line-height: var(--type-body-small-leading);
+    letter-spacing: var(--type-body-small-tracking);
+  }
+
+  .text-caption-regular {
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-caption-regular-weight);
+    line-height: var(--type-caption-leading);
+    letter-spacing: var(--type-caption-tracking);
+  }
+
+  .text-caption-medium {
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-caption-medium-weight);
+    line-height: var(--type-caption-leading);
+    letter-spacing: var(--type-caption-tracking);
+  }
+
+  .text-eyebrow {
+    font-size: var(--type-eyebrow-size);
+    font-weight: var(--type-eyebrow-weight);
+    line-height: var(--type-eyebrow-leading);
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+  }
+
+  .text-button-label {
+    font-size: var(--type-button-label-size);
+    font-weight: var(--type-button-label-weight);
+    line-height: var(--type-button-label-leading);
+    letter-spacing: var(--type-button-label-tracking);
+    text-transform: uppercase;
+  }
+
+  /* Muted text color, used for captions and secondary lines. */
+  .text-muted {
+    color: var(--color-ink-muted);
   }
 }

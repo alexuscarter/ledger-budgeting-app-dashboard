@@ -1,7 +1,48 @@
 /*
- * layout.css — the page grid: sidebar, top bar, main area and the mobile layout below 900px.
- * Milestone 3 (grid) and milestone 6 (app shell).
+ * layout.css — the page grid (Specs & Handoff section 05).
+ * Desktop: 264px sidebar + main area with 48px padding.
+ * Mobile (below 900px): one column, 16px side padding, 96px bottom padding
+ * so the floating bottom nav (milestone 6) never covers the last row.
  */
 
 @layer layout {
+  .app-layout {
+    display: grid;
+    grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  /* The sidebar stays in view while the main area scrolls. */
+  .app-layout__sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-inline-end: var(--border-hairline) solid var(--color-line);
+  }
+
+  /* minmax(0, 1fr) above and min-width: 0 here stop wide content
+     (like a table) from pushing the page wider than the screen. */
+  .app-layout__main {
+    min-width: 0;
+    padding: var(--space-7);
+  }
+
+  /* Breakpoint 900px from Specs section 05. Custom properties can't be used in @media. */
+  @media (width < 900px) {
+    .app-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* On mobile the bottom nav replaces the sidebar (built in milestone 6). */
+    .app-layout__sidebar {
+      display: none;
+    }
+
+    .app-layout__main {
+      padding: var(--space-4);
+      padding-block-end: var(--space-9);
+    }
+  }
 }

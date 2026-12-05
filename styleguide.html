@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Same no-flash theme script as index.html: it must run before the CSS. -->
+    <script>
+      const saved = localStorage.getItem("theme");
+
+      if (saved) {
+        document.documentElement.dataset.theme = saved;
+      } else {
+        document.documentElement.dataset.theme = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches
+          ? "dark"
+          : "light";
+      }
+    </script>
+
+    <link rel="stylesheet" href="./src/css/main.css" />
+    <title>Style guide · Ledger</title>
+    <meta name="description" content="Ledger design system: type scale, utilities and components." />
+
+    <script type="module" src="./src/js/main.js"></script>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="app-layout__sidebar">
+        <nav aria-label="Style guide sections" class="u-container">
+          <ul role="list" class="u-stack">
+            <li><a href="#typography">Typography</a></li>
+            <li><a href="#utilities">Utilities</a></li>
+            <li><a href="#focus">Focus ring</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="app-layout__main u-stack">
+        <header class="u-stack">
+          <p class="text-eyebrow text-muted">Ledger design system</p>
+          <h1>Style guide</h1>
+          <p class="text-body-lead text-muted">
+            Every value on this page comes from tokens.css. Check it in light and dark.
+          </p>
+          <div class="u-cluster">
+            <button type="button">Toggle theme</button>
+            <a href="./index.html">Back to the app</a>
+          </div>
+        </header>
+
+        <!-- Typography: one row per Figma text style. Compare with Specs & Handoff section 03. -->
+        <section aria-labelledby="typography" class="u-stack">
+          <h2 id="typography">Typography</h2>
+
+          <div>
+            <p class="text-display-stat-xl">$3,280</p>
+            <p class="text-caption-regular text-muted">Display/Stat XL · 128 · Regular · 92% · -4%</p>
+          </div>
+          <div>
+            <p class="text-display-stat-l">$3,280</p>
+            <p class="text-caption-regular text-muted">Display/Stat L · 72 · Regular · 96% · -3%</p>
+          </div>
+          <div>
+            <p class="text-display-h1">December budget</p>
+            <p class="text-caption-regular text-muted">Display/H1 · 48 · Medium · 108% · -2.5%</p>
+          </div>
+          <div>
+            <p class="text-display-h2">December budget</p>
+            <p class="text-caption-regular text-muted">Display/H2 · 32 · Medium · 115% · -2%</p>
+          </div>
+          <div>
+            <p class="text-display-h3">Spending by category</p>
+            <p class="text-caption-regular text-muted">Display/H3 · 20 · SemiBold · 130% · -1%</p>
+          </div>
+          <div>
+            <p class="text-body-lead">You've spent 78% of your budget with 11 days left.</p>
+            <p class="text-caption-regular text-muted">Body/Lead · 18 · Regular · 150% · -0.2%</p>
+          </div>
+          <div>
+            <p class="text-body-base">Whole Foods Market</p>
+            <p class="text-caption-regular text-muted">Body/Base · 16 · Regular · 150% · -0.1%</p>
+          </div>
+          <div>
+            <p class="text-body-base-medium">Whole Foods Market</p>
+            <p class="text-caption-regular text-muted">Body/Base Medium · 16 · Medium · 150% · -0.1%</p>
+          </div>
+          <div>
+            <p class="text-body-small">Food · Dec 03</p>
+            <p class="text-caption-regular text-muted">Body/Small · 14 · Regular · 145% · 0</p>
+          </div>
+          <div>
+            <p class="text-body-small-medium">Food · Dec 03</p>
+            <p class="text-caption-regular text-muted">Body/Small Medium · 14 · Medium · 145% · 0</p>
+          </div>
+          <div>
+            <p class="text-caption-regular">of $4,200 budget</p>
+            <p class="text-caption-regular text-muted">Caption/Regular · 12 · Regular · 140% · 0.1%</p>
+          </div>
+          <div>
+            <p class="text-caption-medium">of $4,200 budget</p>
+            <p class="text-caption-regular text-muted">Caption/Medium · 12 · Medium · 140% · 0.1%</p>
+          </div>
+          <div>
+            <p class="text-eyebrow">Left to spend</p>
+            <p class="text-caption-regular text-muted">Eyebrow · 12 · SemiBold · 140% · 6% · uppercase</p>
+          </div>
+          <div>
+            <p class="text-button-label">Add transaction</p>
+            <p class="text-caption-regular text-muted">Button/Label · 12 · SemiBold · 100% · 6% · uppercase</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="utilities" class="u-stack">
+          <h2 id="utilities">Utilities</h2>
+
+          <h3>u-stack</h3>
+          <div class="u-stack">
+            <p>First item</p>
+            <p>Second item, 16px below (space-4)</p>
+            <p>Third item</p>
+          </div>
+
+          <h3>u-cluster</h3>
+          <ul role="list" class="u-cluster">
+            <li>Housing</li>
+            <li>Food</li>
+            <li>Transport</li>
+            <li>Shopping</li>
+            <li>Fun</li>
+            <li>Bills</li>
+          </ul>
+
+          <h3>u-tabular</h3>
+          <div class="u-cluster">
+            <p>
+              Default:<br />$1,111.11<br />$8,888.88
+            </p>
+            <p class="u-tabular">
+              Tabular:<br />$1,111.11<br />$8,888.88
+            </p>
+          </div>
+
+          <h3>u-truncate</h3>
+          <p class="u-truncate">
+            Maple Apartments rent, December, paid from the joint checking account, with a note that is far too long
+            to fit on one line in a table cell, so it ends in an ellipsis.
+          </p>
+
+          <h3>u-visually-hidden</h3>
+          <p>
+            There is hidden text after this sentence. A screen reader reads it; you can't see it.
+            <span class="u-visually-hidden">This sentence is only for screen readers.</span>
+          </p>
+        </section>
+
+        <section aria-labelledby="focus" class="u-stack">
+          <h2 id="focus">Focus ring</h2>
+          <p>Press Tab to move through the links and buttons on this page. Each one shows a 2px blue ring.</p>
+          <div class="u-cluster">
+            <a href="#focus">A link</a>
+            <a href="#typography">Another link</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

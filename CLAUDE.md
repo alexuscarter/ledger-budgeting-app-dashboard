@@ -3,6 +3,12 @@
 Conventions for anyone (human or AI) working in this repo. The full plan is in `docs/PLAN.md`.
 If a decision changes, update `docs/PLAN.md` and this file together so they never disagree.
 
+## Status
+
+Paused after milestone 3 (Dec 4, 2026). Ledger is the leading candidate for Project 1 of the Front-End Curriculum,
+to be rebuilt in Next.js and TypeScript in Weeks 19-20 if chosen in Week 15. Don't start milestone 4a unless the
+owner un-pauses it. See "Status" in `docs/PLAN.md`.
+
 ## Project
 
 Ledger is a two-page budgeting dashboard (Dashboard `#/`, Transactions `#/transactions`) plus an
@@ -12,6 +18,7 @@ Specs & Handoff page). Bank data is mocked in `data/mock-bank.json`.
 
 ## How Claude works in this repo
 
+- Who writes each milestone is in the "Who writes it" column of the build order in `docs/PLAN.md`. Follow it.
 - The owner is a student and writes the code. Claude gives **hints and short example snippets**,
   not finished files. Exceptions Claude may write directly: `tokens.css`, docs, and minor HTML/CSS fixes.
 - Teach as you go: explain each decision in a sentence or two. No clever code that can't be explained in an interview.
@@ -43,6 +50,12 @@ Specs & Handoff page). Bank data is mocked in `data/mock-bank.json`.
 - Utilities are prefixed `u-` and kept to about six: `u-visually-hidden`, `u-stack` (uses `--stack-gap`),
   `u-cluster`, `u-container`, `u-tabular`, `u-truncate`. A component must look right without any utility; utilities only arrange.
 - Forbidden: `!important`, inline styles, hard-coded colors or spacing outside `tokens.css`.
+- Type: one class per Figma text style, named after it: `.text-display-h1`, `.text-body-small-medium`, `.text-eyebrow`
+  (in `base.css`). `h1`-`h3` default to Display/H1-H3. `.text-muted` sets `--color-ink-muted`.
+- Page grid: `.app-layout` with `__sidebar` and `__main` (in `layout.css`). Mobile below 900px: `@media (width < 900px)`.
+- Focus ring: `:focus-visible` with a 2px `--color-focus` outline, offset 0 (Figma draws it as an outside stroke).
+- Motion: transitions use `var(--motion-duration) var(--motion-ease)`. Reduced motion sets the duration to 0ms in `tokens.css`.
+- `[hidden]` is forced to `display: none` in the utilities layer, so the attribute always wins over component `display` rules.
 
 ## JavaScript conventions
 

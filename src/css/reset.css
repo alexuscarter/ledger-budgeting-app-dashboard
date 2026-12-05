@@ -1,7 +1,72 @@
 /*
  * reset.css — removes browser default styles so every browser starts from the same place.
- * Milestone 3: box-sizing, margins, media defaults, form controls inheriting the font.
+ * This is the lowest layer: anything in base, layout, components or utilities beats it.
+ * Values here are structural (0, 100%, inherit), not design decisions, so they don't need tokens.
  */
 
 @layer reset {
+  /* Width and height include padding and border. Makes sizes predictable. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Remove default margins. Spacing comes from tokens via gap or u-stack instead. */
+  * {
+    margin: 0;
+  }
+
+  /* Stop iOS from enlarging text when the phone is rotated. */
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  /* Fill at least the visible screen. dvh accounts for mobile browser toolbars. */
+  body {
+    min-height: 100dvh;
+  }
+
+  /* Media never overflows its container, and sits on its own line (no gap under images). */
+  img,
+  picture,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Form controls use the page font and color instead of the browser's own. */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Long words (like URLs) wrap instead of breaking the layout on small screens. */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* Lists marked role="list" are used for layout, so drop bullets and indent.
+     The role is kept so Safari still announces them as lists to screen readers. */
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
 }

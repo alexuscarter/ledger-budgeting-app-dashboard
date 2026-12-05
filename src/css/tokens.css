@@ -244,6 +244,14 @@
        and keep this comment as the reference. */
   }
 
+  /* Reduced motion: every transition uses var(--motion-duration), so setting it
+     to 0ms here turns motion off everywhere at once, whatever layer it's in. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-duration: 0ms;
+    }
+  }
+
   /* --------------------------------------------------------------------
    * Dark theme (Theme collection, Dark mode). Only values that change.
    * -------------------------------------------------------------------- */

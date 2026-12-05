@@ -2,6 +2,17 @@
 
 Dec 4, 2026 · @Alexus
 
+## Status: paused (Dec 4, 2026)
+
+Ledger is paused after milestone 3. The vanilla build is practice, not one of the four portfolio projects in the
+Front-End Curriculum, so it does not get the Phase 1 build block (Dec 7 to Jan 8). Phase 1 uses the curriculum's
+own weekly builds instead.
+
+Ledger is the leading candidate for **Project 1** of the curriculum (a real app in Next.js and TypeScript with
+persistence, Weeks 19-20). The choice is made in Week 15. If chosen, it is rebuilt in Next.js and TypeScript and keeps
+`tokens.css`, the layered CSS, the data shape and the Figma handoff conventions from this repo. The milestones below
+(4a to 13) describe the vanilla plan and are kept for reference.
+
 ## Kickoff prompt for Claude Code
 
 Paste this as your first message in the new chat, and save this whole doc in the repo as `docs/PLAN.md` so Claude Code can read the rest.
@@ -42,6 +53,21 @@ Ledger is a two-page budgeting app built in plain HTML, CSS and JavaScript from 
 | Data | Local mock JSON shaped like a bank API response (shape is on the Specs & Handoff page), Plaid Sandbox only as a stretch goal |
 
 The project is small on purpose. A finished, polished two-page app with tests and a good README beats a large unfinished one.
+
+## Definition of done
+
+The project is finished when every item below is true, not when the last feature is coded.
+
+- [ ] Desktop and mobile match the Figma screens in light and dark
+- [ ] No horizontal scroll at 320px, layout holds at 1440px and wider
+- [ ] Works with keyboard only, focus ring always visible, charts have text alternatives
+- [ ] Contrast meets AA in both themes
+- [ ] Loading, empty and error states exist and were tested by breaking the JSON
+- [ ] No console errors or warnings
+- [ ] `node --test` passes
+- [ ] Lighthouse 90 or more for performance, accessibility, best practices and SEO
+- [ ] No `!important`, no inline styles, no hard-coded colors or spacing outside `tokens.css`
+- [ ] README complete, live link works, repo pinned, `v1.0` tagged
 
 ## Key decisions
 
@@ -111,19 +137,25 @@ One `index.html` with a hash router (`#/` and `#/transactions`) avoids repeating
 
 Build tokens first, then components on a style guide page, then assemble the page sections from top to bottom with real data. Components first means each piece is tested on its own in both themes, and sections second means the dashboard comes together fast because the parts already exist.
 
-1. **Repo and conventions.** Git repo, folder skeleton, `CLAUDE.md`, README stub, local server. *Done when* a blank page loads with the font and no console errors.
-2. **Tokens and theme.** `tokens.css` with every light and dark variable from the Specs page, the theme switch, `prefers-color-scheme` and localStorage. *Done when* a test page flips between light and dark with no flash on reload.
-3. **Reset, base and layout.** Reset, typography classes from the type scale, `u-` utilities, page grid. *Done when* headings and body text match the type table.
-4. **Components on the style guide page, smallest first.** Icon, button, icon button, avatar, category badge, theme switch, segmented control, nav item, search field, input, stat card, progress row, list row, table row, tooltip. Every state: default, hover, focus, disabled. *Done when* each component matches Figma in light and dark.
-5. **Data layer.** `mock-bank.json`, a fetch wrapper with loading, empty and error results, pure selector functions (totals, left to spend, category shares, monthly history, filter by period), formatters, and tests. *Done when* `node --test` passes.
-6. **App shell.** Sidebar, top bar, mobile bottom nav, hash router, store. *Done when* nav links switch views without a reload and the active link is marked.
-7. **Dashboard, top to bottom.** Header and period control, stat cards, spending donut with legend, spending history chart, recent transactions. Each section reads from selectors, not hard-coded numbers. *Done when* the page matches the Figma desktop screen.
-8. **Interactions.** Donut and chart hover and keyboard focus with tooltips, period filter recalculating everything, search, row hover. *Done when* the hover frames in Figma are reproduced.
-9. **Transactions page.** Full list with search, category filter, sort and an empty state. *Done when* "View all" opens it and filters combine correctly.
-10. **Add transaction.** Form in a dialog, validation, saved to localStorage, dashboard updates. *Done when* a new transaction changes every total.
-11. **Responsive pass.** Desktop to mobile layout per the Specs page, bottom nav below 900px. *Done when* it matches the mobile Figma screen at 390px and nothing scrolls sideways at 320px.
-12. **Accessibility pass.** Keyboard walk-through, screen reader labels and text alternatives for charts, reduced motion, contrast check, Lighthouse and axe. *Done when* there are no critical axe issues.
-13. **Ship.** Deploy, README with screenshots and a short screen recording, case-study notes, tag `v1.0`. *Done when* a stranger can open the link and understand the project in a minute.
+Who writes it: **You** = you write the code, Claude gives hints and reviews. **Claude** = Claude writes it and you read every line before committing.
+
+| # | Milestone | What it covers | Done when | Who writes it |
+| --- | --- | --- | --- | --- |
+| 1 | Repo and conventions | Git repo, folder skeleton, `CLAUDE.md`, README stub, local server | A blank page loads with the font and no console errors | Claude (docs and skeleton), you (`index.html`) |
+| 2 | Tokens and theme | `tokens.css` with every light and dark variable from the Specs page, the theme switch, `prefers-color-scheme` and localStorage | A test page flips between light and dark with no flash on reload | Claude (`tokens.css`), you (theme script) |
+| 3 | Reset, base and layout | Reset, typography classes from the type scale, `u-` utilities, page grid | Headings and body text match the type table | Claude (on request) |
+| 4a | Components: small controls | Icon, button, icon button, avatar, category badge, theme switch. Every state: default, hover, focus, disabled | Each matches Figma in light and dark on the style guide | You |
+| 4b | Components: form and navigation | Segmented control, nav item, search field, input. Every state | Each matches Figma in light and dark on the style guide | You |
+| 4c | Components: data display | Stat card, progress row, list row, table row, tooltip. Every state | Each matches Figma in light and dark on the style guide | You |
+| 5 | Data layer | `mock-bank.json`, a fetch wrapper with loading, empty and error results, pure selector functions (totals, left to spend, category shares, monthly history, filter by period), formatters, and tests | `node --test` passes | You |
+| 6 | App shell | Sidebar, top bar, mobile bottom nav, hash router, store | Nav links switch views without a reload and the active link is marked | You |
+| 7 | Dashboard, top to bottom | Header and period control, stat cards, spending donut with legend, spending history chart, recent transactions. Each section reads from selectors, not hard-coded numbers | The page matches the Figma desktop screen | You |
+| 8 | Interactions | Donut and chart hover and keyboard focus with tooltips, period filter recalculating everything, search, row hover | The hover frames in Figma are reproduced | You |
+| 9 | Transactions page | Full list with search, category filter, sort and an empty state | "View all" opens it and filters combine correctly | You |
+| 10 | Add transaction | Form in a dialog, validation, saved to localStorage, dashboard updates | A new transaction changes every total | You |
+| 11 | Responsive pass | Desktop to mobile layout per the Specs page, bottom nav below 900px | It matches the mobile Figma screen at 390px and nothing scrolls sideways at 320px | You |
+| 12 | Accessibility pass | Keyboard walk-through, screen reader labels and text alternatives for charts, reduced motion, contrast check, Lighthouse and axe | There are no critical axe issues | You |
+| 13 | Ship | Deploy, README with screenshots and a short screen recording, case-study notes, tag `v1.0` | A stranger can open the link and understand the project in a minute | You, Claude reviews the README |
 
 ## Pages
 
@@ -233,22 +265,7 @@ A reviewer spends a minute on the demo and two on the README, so both need to be
 
 **Be ready to explain in an interview:** how the theme switch avoids a flash on load, how the donut arcs are calculated, why selectors are pure functions, how you would connect a real bank API, and what you would change in the React version.
 
-## Definition of done
-
-The project is finished when every item below is true, not when the last feature is coded.
-
-- [ ] Desktop and mobile match the Figma screens in light and dark
-- [ ] No horizontal scroll at 320px, layout holds at 1440px and wider
-- [ ] Works with keyboard only, focus ring always visible, charts have text alternatives
-- [ ] Contrast meets AA in both themes
-- [ ] Loading, empty and error states exist and were tested by breaking the JSON
-- [ ] No console errors or warnings
-- [ ] `node --test` passes
-- [ ] Lighthouse 90 or more for performance, accessibility, best practices and SEO
-- [ ] No `!important`, no inline styles, no hard-coded colors or spacing outside `tokens.css`
-- [ ] README complete, live link works, repo pinned, `v1.0` tagged
-
-### Working agreements with Claude Code
+## Working agreements with Claude Code
 
 - One milestone at a time, each ending in something you can open and a commit.
 - You type or at least read every file it creates. If you cannot explain a piece of code, ask for it to be simplified.

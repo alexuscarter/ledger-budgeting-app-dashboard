@@ -1,7 +1,63 @@
 /*
- * utilities.css — the six u- helper classes. Each does one thing and holds no design decisions:
- * u-visually-hidden, u-stack, u-cluster, u-container, u-tabular, u-truncate.
+ * utilities.css — the u- helper classes. Each does one thing and holds no design decisions.
+ * This is the top layer, so a utility always wins over a component style.
+ * Rule: a component must look right without any utility. Utilities only arrange things.
  */
 
 @layer utilities {
+  /* The hidden attribute must always hide. Without this, a component rule like
+     display: flex (in a higher layer than the browser default) would show it again. */
+  [hidden] {
+    display: none;
+  }
+
+  /* Hides content visually but keeps it for screen readers (e.g. chart summaries, icon button labels). */
+  .u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Vertical spacing between children. Default gap is space-4. To change it,
+     set --stack-gap in the component's own CSS (inline styles aren't allowed),
+     e.g. .stat-card { --stack-gap: var(--space-2); } */
+  .u-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--space-4));
+  }
+
+  /* Horizontal row that wraps onto the next line when there's no room. */
+  .u-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--space-3));
+  }
+
+  /* Centered column with a max width and side padding. */
+  .u-container {
+    width: 100%;
+    max-width: var(--size-container);
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+  }
+
+  /* All digits the same width, so money columns line up. */
+  .u-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One line, cut off with "..." when too long. Needs a width limit from its parent. */
+  .u-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
